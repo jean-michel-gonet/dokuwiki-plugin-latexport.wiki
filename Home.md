@@ -65,11 +65,14 @@ Contrary to [GETGRAV], I believe that using 8080 port is perfectly good for deve
 * Look for ``AllowOverride``
   * Set it to ``AllowOverride All``
   * Why? This setting lets ``All`` configuration to be overridden by a ``.htaccess`` file placed in any folder or subfolder, which is very convenient as the ``.htaccess`` is often part of the installation procedure of any *Wordpress*, *Joomla*, *Dokuwiki* website.
+* Look for ``LoadModule rewrite_module lib/httpd/modules/mod_rewrite.so``
+  * Uncomment it, or add it if missing.
+  * Why? This module allows to catch and modify the path in the request and map it to somewhere else. Once the module is active, you can configure it in ``.htaccess`. This is required by some frameworks like *Dokuwiki* or *Wordpress*.
 * Look for ``User`` and ``Group``
   * Change to ``User your_user``
   * Change to ``Group staff``
   * Why? By letting *Apache* run using your own user, it will have access to all resources you can access. This is one thing you don't want to do in a production environment.
-* 
+
 ## References
 * [BREW] **Homebrew - The Missing Package Manager for macOS (or Linux)**
   * Official page for downloading and installing *brew*.
