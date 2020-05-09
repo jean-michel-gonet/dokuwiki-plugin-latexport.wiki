@@ -10,6 +10,8 @@ Following [GETRAV]:
 4. Install PHP.
 5. Verify that the system works.
 
+## Install *Brew*
+
 To install *brew* I've followed the procedure described in [BREW]:
 
 ```
@@ -25,6 +27,8 @@ Blindly following [GETGRAV], I've also installed some libraries:
 brew install openldap libiconv
 ```
 
+## Uninstall official *Apache*, and install the *brew* one.
+
 To uninstall the *Apache* shipped with *Catalina*, and install one from brew, I've followed [GETGRAV]:
 
 ```
@@ -34,11 +38,20 @@ brew install httpd
 brew services start httpd
 ```
 
+To verify that *Apache* is indeed working, go and visit [http://localhost:8080/](http://localhost:8080/), and you should see a reassuring message **It works**.
+
+## Text editor
+
 You need a good text editor to configure *Apache*. If you're daring, use *vi*. If you're not that hard-code, then you have some good options like:
 
 * Atom - https://atom.io/ - My current favorite.
 * TextMate - https://macromates.com/ -  My previous favorite
 * TextWrangler - https://www.barebones.com/products/textwrangler/ - Used it for years and also very nice.
+
+## Configuring *Apache*
+
+NB: The following configuration is good for a development environment, where you don't have very big security considerations, and you probably need multiple sites to coexist. Don't use that configuration in a production environment. Or even a test environment, which should be almost identical to production.
+
 
  
 ## References
