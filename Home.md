@@ -62,6 +62,9 @@ Contrary to [GETGRAV], I believe that using 8080 port is perfectly good for deve
   * Why? So *Apache* will look in the folder set in ``DocumentRoot`` for content to serve. Using a folder that is easily located within your user's home folder is convenient, as long as you're the only user in your computer.
 * Also change ``<Directory /Users/your_user/Sites>``
   * Why? For the same reason as above.
+* Look for ``AllowOverride``
+  * Set it to ``AllowOverride All``
+  * Why? This setting lets ``All`` configuration to be overridden by a ``.htaccess`` file placed in any folder or subfolder, which is very convenient as the ``.htaccess`` is often part of the installation procedure of any *Wordpress*, *Joomla*, *Dokuwiki* website.
 * Look for ``User`` and ``Group``
   * Change to ``User your_user``
   * Change to ``Group staff``
