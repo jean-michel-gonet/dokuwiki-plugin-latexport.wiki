@@ -52,8 +52,21 @@ You need a good text editor to configure *Apache*. If you're daring, use *vi*. I
 
 NB: The following configuration is good for a development environment, where you don't have very big security considerations, and you probably need multiple sites to coexist. Don't use that configuration in a production environment. Or even a test environment, which should be almost identical to production.
 
+Contrary to [GETGRAV], I believe that using 8080 port is perfectly good for development environment, and I left it just like that.
 
- 
+* Look for ``#ServerName www.example.com:8080``
+  * Change to ``ServerName localhost:8080``
+  * Why? So *Apache* won't handover all requests to the first ``VirtualHost`` defined (see [SOSN]).
+* Look for ``DocumentRoot "/usr/local/var/www"``
+  * Change to ``DocumentRoot /Users/your_user/Sites``
+  * Why? So *Apache* will look in the folder set in ``DocumentRoot`` for content to serve. Using a folder that is easily located within your user's home folder is convenient, as long as you're the only user in your computer.
+* Also change ``<Directory /Users/your_user/Sites>``
+  * Why? For the same reason as above.
+* Look for ``User`` and ``Group``
+  * Change to ``User your_user``
+  * Change to ``Group staff``
+  * Why? By letting *Apache* run using your own user, it will have access to all resources you can access. This is one thing you don't want to do in a production environment.
+* 
 ## References
 * [BREW] **Homebrew - The Missing Package Manager for macOS (or Linux)**
   * Official page for downloading and installing *brew*.
@@ -61,3 +74,8 @@ NB: The following configuration is good for a development environment, where you
 * [GETRAV] **macOS 10.15 Catalina Apache Setup: Multiple PHP Versions**
   * A very thorough procedure to have Apache and PHP working in Mac OS X Catalina.
   * https://getgrav.org/blog/macos-catalina-apache-multiple-php-versions
+
+## Other references
+* [SOSN] **How does ServerName and ServerAlias work?**
+  * A very illustrative answer by Jenny D.
+  * https://serverfault.com/questions/520195/how-does-servername-and-serveralias-work
