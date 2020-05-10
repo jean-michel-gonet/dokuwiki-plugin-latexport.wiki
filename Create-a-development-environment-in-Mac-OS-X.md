@@ -183,7 +183,7 @@ Finally, add a ``index.php`` page in folder ``/Users/your_user/Sites`` with the 
 
 # Troubleshooting
 
-## dyld: Library not loaded: /usr/local/opt/openssl/lib/libcrypto.1.0.0.dylib
+## ``dyld: Library not loaded: /usr/local/opt/openssl/lib/libcrypto.1.0.0.dylib `` when executing PHP in command line.
 
 After activating an older *PHP* version, you get an error message similar to the following (the exact library name could be different):
 
@@ -248,6 +248,19 @@ sudo install_name_tool -change /usr/local/opt/icu4c/lib/libicuio.64.dylib /usr/l
 ```
 
 The advantage of this method is that it doesn't mess with your whole system; it only affects the one particular package that you're trying to fix. So, in case you break it, you need only to uninstall this package, and start all over again.
+
+## ``dyld: Library not loaded: /usr/local/opt/openssl/lib/libcrypto.1.0.0.dylib `` when executing launching Apache with PHP
+
+Did you enjoy the first library problem? This is the same, but now with the ``libphp5.so`` module loaded in *Apache*. The solution is the same, except:
+* You've already downloaded all needed libraries.
+* The library to correct is now in ``usr/local/Cellar/php@5.6/5.6.40/lib/httpd/modules/libphp5.so``.
+
+```
+sudo install_name_tool -change /usr/local/opt/icu4c/lib/libicui18n.64.dylib /usr/local/Cellar/icu4c/64.2/lib/libicui18n.64.dylib /usr/local/Cellar/php@5.6/5.6.40/lib/httpd/modules/libphp5.so
+sudo install_name_tool -change /usr/local/opt/icu4c/lib/libicuuc.64.dylib /usr/local/Cellar/icu4c/64.2/lib/libicuuc.64.dylib /usr/local/Cellar/php@5.6/5.6.40/lib/httpd/modules/libphp5.so
+sudo install_name_tool -change /usr/local/opt/icu4c/lib/libicudata.64.dylib /usr/local/Cellar/icu4c/64.2/lib/libicudata.64.dylib /usr/local/Cellar/php@5.6/5.6.40/lib/httpd/modules/libphp5.so
+sudo install_name_tool -change /usr/local/opt/icu4c/lib/libicuio.64.dylib /usr/local/Cellar/icu4c/64.2/lib/libicuio.64.dylib /usr/local/Cellar/php@5.6/5.6.40/lib/httpd/modules/libphp5.so
+```
 
 # References
 * [BREW] **Homebrew - The Missing Package Manager for macOS (or Linux)**
