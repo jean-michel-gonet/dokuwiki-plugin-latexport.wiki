@@ -136,7 +136,7 @@ Every time you install PHP via brew, you better close all terminal windows, and 
 
 ## dyld: Library not loaded: /usr/local/opt/openssl/lib/libcrypto.1.0.0.dylib
 
-After activating *PHP5.6*, you get the following error message:
+After activating an older *PHP* version, you get an error message similar to the following (the exact library name could be different):
 
 ```
 php -version
@@ -146,33 +146,59 @@ dyld: Library not loaded: /usr/local/opt/openssl/lib/libcrypto.1.0.0.dylib
 zsh: abort      php -version
 ```
 
-PHP5.6 poses a particular problem: it is dependent on *openssl1.0*, which is now deprecated. So there is some convoluted procedure to install the right version without breaking everything.
+Typically, older *PHP* versions are dependent of libraries now deprecated. For example, *PHP5.6* is dependent on this two deprecated libraries:
+* openssl 1.0.x
+* icu4c 64.x
 
-To verify which versions of *openssl* you've got installed in *brew*, use the following command:
+By default, *brew* will only install the latest version of the libraries, so if you already have *openssl 1.1.1*, then it won't install a previous version. And *PHP5.6* will complain because it is not compatible with those newer versions.
+
+To solve the problem you need:
+1. Check what versions of the libraries are available.
+2. If needed, to download the older versions of the libraries.
+3. To link *PHP5.6* to the older versions.
+
+To verify about older versions, you can explore the ``/usr/local/Cellar`` folder. For example, this is the command to list all available versions of *openssl* and *icu4c* libraries:
 
 * ``ls -al /usr/local/Cellar/openssl*``
+* ``ls -al /usr/local/Cellar/icu4c*``
 
 If you're having this error message, chances are that you've only got the ``1.1.1`` version. But you can install the older one without removing the new. For this I followed the comment from [hasahmad](https://disqus.com/by/ahmadhas/).
 
-Execute the following command to install *openssl1.0.0* (Also pay a visit to [Homebrew's bintray](https://bintray.com/homebrew/bottles/openssl/1.0.2t#files)):
+You can install old library versions adapted for your Mac OS version downloading them directly from [Homebrew's bintray](https://bintray.com/homebrew/bottles) and looking them by name:
+* https://bintray.com/homebrew/bottles/icu4c#files
+* https://bintray.com/homebrew/bottles/openssl#files
+
+Identify the link corresponding to your Mac OS X and the version that PHP needs, and download it with the following commands (those the ones that *PHP5.6* requires):
 
 ```
 brew install https://bintray.com/homebrew/bottles/download_file\?file_path\=openssl-1.0.2t.catalina.bottle.tar.gz
+brew uninstall icu4c # Version 64 won't install if 66 is present.
 brew install https://bintray.com/homebrew/bottles/download_file\?file_path\=icu4c-64.2.catalina.bottle.tar.gz
 ```
 
-If you check for the versions again, you'll see both - the 1.0.0 and the 1.1.1
+Now you can check again that you have all required versions:
 
-You need to change the links from PHP5.6 towards openssl. For this:
+* ``ls -al /usr/local/Cellar/openssl*``
+* ``ls -al /usr/local/Cellar/icu4c*``
+
+Finally, you need to link the PHP to the older libraries. The recommended way is the ``install_name_tool`` command. It takes three parameters:
+1. The library file that is not found - You obtain it from the error message
+2. Where the library file actually is - You obtain it from exploring the ``/usr/local/Cellar/[library]`` folder and figuring out where is the library file.
+3. The package where the error was found. You know which package because it is the *PHP* that you just activated when you've got the error for the first time.
+
+The following example works for *PHP5.6*:
 
 ```
 sudo install_name_tool -change /usr/local/opt/openssl/lib/libcrypto.1.0.0.dylib /usr/local/Cellar/openssl/1.0.2t/lib/libcrypto.1.0.0.dylib /usr/local/Cellar/php@5.6/5.6.40/bin/php
 sudo install_name_tool -change /usr/local/opt/openssl/lib/libssl.1.0.0.dylib /usr/local/Cellar/openssl/1.0.2t/lib/libssl.1.0.0.dylib /usr/local/Cellar/php@5.6/5.6.40/bin/php
 sudo install_name_tool -change /usr/local/opt/openssl/lib/libssl.1.0.0.dylib /usr/local/Cellar/openssl/1.0.2t/lib/libssl.1.0.0.dylib /usr/local/Cellar/php@5.6/5.6.40/bin/php
+sudo install_name_tool -change /usr/local/opt/icu4c/lib/libicui18n.64.dylib /usr/local/Cellar/icu4c/64.2/lib/libicui18n.64.dylib /usr/local/Cellar/php@5.6/5.6.40/bin/php
+sudo install_name_tool -change /usr/local/opt/icu4c/lib/libicuuc.64.dylib /usr/local/Cellar/icu4c/64.2/lib/libicuuc.64.dylib /usr/local/Cellar/php@5.6/5.6.40/bin/php
+sudo install_name_tool -change /usr/local/opt/icu4c/lib/libicudata.64.dylib /usr/local/Cellar/icu4c/64.2/lib/libicudata.64.dylib /usr/local/Cellar/php@5.6/5.6.40/bin/php
+sudo install_name_tool -change /usr/local/opt/icu4c/lib/libicuio.64.dylib /usr/local/Cellar/icu4c/64.2/lib/libicuio.64.dylib /usr/local/Cellar/php@5.6/5.6.40/bin/php
 ```
 
-If you mess up your PHP, you can uninstall it and reinstall it again, and restart the procedure.
-
+The advantage of this method is that it doesn't mess with your whole system; it only affects the one particular package that you're trying to fix. So, in case you break it, you need only to uninstall this package, and start all over again.
 
 # References
 * [BREW] **Homebrew - The Missing Package Manager for macOS (or Linux)**
