@@ -191,6 +191,16 @@ Finally, add a ``index.php`` page in folder ``/Users/your_user/Sites`` with the 
 
 If everything is correct, you can visit now http://localhost:8080 and see a dump of the *PHP* configuration that mention your active PHP version, among a thousand of other details.
 
+# Switch PHP version.
+You can do the switching by executing the *brew* link and unlink as above, and then commenting / uncommenting the appropriate ``LoadModule`` in the apache configuration. Or, you can use this very handy script by [Mr Andy Miller, aka rhukster](https://gist.github.com/rhukster/f4c04f1bf59e0b74e335ee5d186a98e2):
+
+```
+curl -L https://gist.githubusercontent.com/rhukster/f4c04f1bf59e0b74e335ee5d186a98e2/raw > /usr/local/bin/sphp
+chmod +x /usr/local/bin/sphp 
+sphp 7.4
+```
+
+If you visit again http://localhost:8080, you should see the PHP version has changed.
 # Troubleshooting
 
 ## ``dyld: Library not loaded: /usr/local/opt/openssl/lib/libcrypto.1.0.0.dylib `` when executing PHP in command line.
