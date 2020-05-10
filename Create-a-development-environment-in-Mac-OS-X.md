@@ -1,5 +1,3 @@
-# Create a development environment in Mac OS X
-
 NB: Instructions updated for Catalina 1.15.4
 
 Following [GETRAV]:
@@ -10,7 +8,7 @@ Following [GETRAV]:
 4. Install PHP.
 5. Verify that the system works.
 
-## Install *Brew*
+# Install *Brew*
 
 To install *brew* I've followed the procedure described in [BREW]:
 
@@ -21,13 +19,22 @@ brew update
 brew doctor
 ```
 
+If you already had *brew* installed, you may want to update it. I routinely execute the following three commands each time I use brew:
+
+```
+brew update
+brew upgrade
+brew cleanup
+brew doctor
+```
+
 Blindly following [GETGRAV], I've also installed some libraries:
 
 ```
 brew install openldap libiconv
 ```
 
-## Uninstall official *Apache*, and install the *brew* one.
+# Uninstall official *Apache*, and install the *brew* one.
 
 To uninstall the *Apache* shipped with *Catalina*, and install one from brew, I've followed [GETGRAV]:
 
@@ -40,7 +47,7 @@ brew services start httpd
 
 To verify that *Apache* is indeed working, go and visit [http://localhost:8080/](http://localhost:8080/), and you should see a reassuring message **It works**.
 
-## Text editor
+# Text editor
 
 You need a good text editor to configure *Apache*. If you're daring, use *vi*. If you're not that hard-code, then you have some good options like:
 
@@ -48,7 +55,7 @@ You need a good text editor to configure *Apache*. If you're daring, use *vi*. I
 * TextMate - https://macromates.com/ -  My previous favorite
 * TextWrangler - https://www.barebones.com/products/textwrangler/ - Used it for years and also very nice.
 
-## Configuring *Apache*
+# Configuring *Apache*
 
 NB: The following configuration is good for a development environment, where you don't have very big security considerations, and you probably need multiple sites to coexist. Don't use that configuration in a production environment. Or even a test environment, which should be almost identical to production.
 
@@ -104,7 +111,16 @@ To verify that everything is all right, use your browser to navigate to:
 
 And you should see the content of your basic ``index.html`` created just a moment ago.
 
-## References
+# Installing multiple versions of PHP
+
+Versions prior to 7.2 are deprecated, but you may want to test your application with them. Those are installed from a different *tap* that is not available by default. To download it, use the following command:
+
+```
+brew tap exolnet/homebrew-deprecated
+```
+
+Now y
+# References
 * [BREW] **Homebrew - The Missing Package Manager for macOS (or Linux)**
   * Official page for downloading and installing *brew*.
   * https://brew.sh/
@@ -112,7 +128,7 @@ And you should see the content of your basic ``index.html`` created just a momen
   * A very thorough procedure to have Apache and PHP working in Mac OS X Catalina.
   * https://getgrav.org/blog/macos-catalina-apache-multiple-php-versions
 
-## Other references
+# Other references
 * [SOSN] **How does ServerName and ServerAlias work?**
   * A very illustrative answer by Jenny D.
   * https://serverfault.com/questions/520195/how-does-servername-and-serveralias-work
