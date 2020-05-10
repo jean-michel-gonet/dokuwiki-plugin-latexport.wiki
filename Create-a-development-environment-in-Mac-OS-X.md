@@ -208,6 +208,9 @@ The advantage of this method is that it doesn't mess with your whole system; it 
   * A very thorough procedure to have Apache and PHP working in Mac OS X Catalina.
   * Also check in the comments about the problem with dylib and PHP5.6
   * https://getgrav.org/blog/macos-catalina-apache-multiple-php-versions
+* [CHHA] - **Fun with rpath, otool, and install_name_tool**
+  * A basic description of the ``install_name_tool``.
+  * https://medium.com/@donblas/fun-with-rpath-otool-and-install-name-tool-e3e41ae86172
 
 # Other references
 * [SOSN] **How does ServerName and ServerAlias work?**
