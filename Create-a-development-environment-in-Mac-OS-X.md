@@ -119,7 +119,15 @@ Versions prior to 7.2 are deprecated, but you may want to test your application 
 brew tap exolnet/homebrew-deprecated
 ```
 
-Now y
+I've installed *PHP5.6*, because this is the minimal requirement for *dokuwiki*, and also *PHP7.4* because it is the latest (as of today, at least)
+
+```
+brew install php@5.6
+brew install php@7.4
+```
+
+
+
 # References
 * [BREW] **Homebrew - The Missing Package Manager for macOS (or Linux)**
   * Official page for downloading and installing *brew*.
