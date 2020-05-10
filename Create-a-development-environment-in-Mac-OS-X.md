@@ -141,7 +141,9 @@ If you've got no errors, lucky you. If you've got missing libraries, look at the
 Open again ``/usr/local/etc/httpd/httpd.conf``, and change the folowing:
 
 * Look for the last ``LoadModule`` entry.
-  * Add the following block:
+  * Add the following below
+  * Why? Because this makes *Apache* loading the *PHP* library that allows it to interpret the *php* pages.
+  * And why the commented lines? Because later we will install a script that makes it easy to switch on the different versions of *PHP*.
 ```
 LoadModule php5_module /usr/local/opt/php@5.6/lib/httpd/modules/libphp5.so
 #LoadModule php7_module /usr/local/opt/php@7.0/lib/httpd/modules/libphp7.so
@@ -150,8 +152,34 @@ LoadModule php5_module /usr/local/opt/php@5.6/lib/httpd/modules/libphp5.so
 #LoadModule php7_module /usr/local/opt/php@7.3/lib/httpd/modules/libphp7.so
 #LoadModule php7_module /usr/local/opt/php@7.4/lib/httpd/modules/libphp7.so
 ```
-  * Why? Because this makes *Apache* loading the *PHP* library that allows it to interpret the *php* pages.
-  * And why the commented lines? Because later we will install a script that makes it easy to switch on the different versions of *PHP*.
+* Look for ``<IfModule dir_module>``
+  * Add the ``index.php`` to the list of default pages in ``DirectoryIndex``.
+  * Add the ``application/x-httpd-php`` handler to the ``php`` extension by creating a new ``FilesMatch`` entry.
+  * Why? Because we want that, when requesting for a folder, the default page can be ``index.php``.
+  * And also because need to specify what handler to use for the ``php`` extension.
+
+```
+<IfModule dir_module>
+    DirectoryIndex index.php index.html
+</IfModule>
+
+<FilesMatch \.php$>
+    SetHandler application/x-httpd-php
+</FilesMatch>
+```
+
+Finally, add a ``index.php`` page in folder ``/Users/your_user/Sites`` with the following content:
+```
+<html>
+        <head>
+                <title>Users/jmgonet/Sites/index.php</title>
+        </head>
+        <body>
+                <h1>Users/jmgonet/Sites/index.php</h1>
+                <p><?php phpinfo();?></p>
+        </body>
+</html>
+```
 
 # Troubleshooting
 
