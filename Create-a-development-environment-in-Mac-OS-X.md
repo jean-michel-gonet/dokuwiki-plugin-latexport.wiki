@@ -130,7 +130,28 @@ The configuration files are located at:
 
 * ``/usr/local/etc/php/`` + version number  + ``/php.ini``
 
-Every time you install PHP via brew, you better close all terminal windows, and open a new one.
+Let's activate the older *PHP5.6*, which is always a bit problematic. Use the following command:
+* ``brew unlink php@7.4 && brew link --force php@5.6``
+* Every time you install PHP via brew, you better close all terminal windows, and open a new one.
+* ``php -v``
+
+If you've got no errors, lucky you. If you've got missing libraries, look at the troubleshooting section.
+
+# Configure Apache to use PHP
+Open again ``/usr/local/etc/httpd/httpd.conf``, and change the folowing:
+
+* Look for the last ``LoadModule`` entry.
+  * Add the following block:
+```
+LoadModule php5_module /usr/local/opt/php@5.6/lib/httpd/modules/libphp5.so
+#LoadModule php7_module /usr/local/opt/php@7.0/lib/httpd/modules/libphp7.so
+#LoadModule php7_module /usr/local/opt/php@7.1/lib/httpd/modules/libphp7.so
+#LoadModule php7_module /usr/local/opt/php@7.2/lib/httpd/modules/libphp7.so
+#LoadModule php7_module /usr/local/opt/php@7.3/lib/httpd/modules/libphp7.so
+#LoadModule php7_module /usr/local/opt/php@7.4/lib/httpd/modules/libphp7.so
+```
+  * Why? Because this makes *Apache* loading the *PHP* library that allows it to interpret the *php* pages.
+  * And why the commented lines? Because later we will install a script that makes it easy to switch on the different versions of *PHP*.
 
 # Troubleshooting
 
