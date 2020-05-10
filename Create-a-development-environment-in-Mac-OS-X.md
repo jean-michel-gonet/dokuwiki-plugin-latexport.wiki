@@ -126,6 +126,52 @@ brew install php@5.6
 brew install php@7.4
 ```
 
+The configuration files are located at:
+
+* ``/usr/local/etc/php/`` + version number  + ``/php.ini``
+
+Every time you install PHP via brew, you better close all terminal windows, and open a new one.
+
+# Troubleshooting
+
+## dyld: Library not loaded: /usr/local/opt/openssl/lib/libcrypto.1.0.0.dylib
+
+After activating *PHP5.6*, you get the following error message:
+
+```
+php -version
+dyld: Library not loaded: /usr/local/opt/openssl/lib/libcrypto.1.0.0.dylib
+  Referenced from: /usr/local/bin/php
+  Reason: image not found
+zsh: abort      php -version
+```
+
+PHP5.6 poses a particular problem: it is dependent on *openssl1.0*, which is now deprecated. So there is some convoluted procedure to install the right version without breaking everything.
+
+To verify which versions of *openssl* you've got installed in *brew*, use the following command:
+
+* ``ls -al /usr/local/Cellar/openssl*``
+
+If you're having this error message, chances are that you've only got the ``1.1.1`` version. But you can install the older one without removing the new. For this I followed the comment from [hasahmad](https://disqus.com/by/ahmadhas/).
+
+Execute the following command to install *openssl1.0.0* (Also pay a visit to [Homebrew's bintray](https://bintray.com/homebrew/bottles/openssl/1.0.2t#files)):
+
+```
+brew install https://bintray.com/homebrew/bottles/download_file\?file_path\=openssl-1.0.2t.catalina.bottle.tar.gz
+brew install https://bintray.com/homebrew/bottles/download_file\?file_path\=icu4c-64.2.catalina.bottle.tar.gz
+```
+
+If you check for the versions again, you'll see both - the 1.0.0 and the 1.1.1
+
+You need to change the links from PHP5.6 towards openssl. For this:
+
+```
+sudo install_name_tool -change /usr/local/opt/openssl/lib/libcrypto.1.0.0.dylib /usr/local/Cellar/openssl/1.0.2t/lib/libcrypto.1.0.0.dylib /usr/local/Cellar/php@5.6/5.6.40/bin/php
+sudo install_name_tool -change /usr/local/opt/openssl/lib/libssl.1.0.0.dylib /usr/local/Cellar/openssl/1.0.2t/lib/libssl.1.0.0.dylib /usr/local/Cellar/php@5.6/5.6.40/bin/php
+sudo install_name_tool -change /usr/local/opt/openssl/lib/libssl.1.0.0.dylib /usr/local/Cellar/openssl/1.0.2t/lib/libssl.1.0.0.dylib /usr/local/Cellar/php@5.6/5.6.40/bin/php
+```
+
+If you mess up your PHP, you can uninstall it and reinstall it again, and restart the procedure.
 
 
 # References
@@ -134,6 +180,7 @@ brew install php@7.4
   * https://brew.sh/
 * [GETRAV] **macOS 10.15 Catalina Apache Setup: Multiple PHP Versions**
   * A very thorough procedure to have Apache and PHP working in Mac OS X Catalina.
+  * Also check in the comments about the problem with dylib and PHP5.6
   * https://getgrav.org/blog/macos-catalina-apache-multiple-php-versions
 
 # Other references
