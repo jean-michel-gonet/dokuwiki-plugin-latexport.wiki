@@ -52,6 +52,11 @@ You need a good text editor to configure *Apache*. If you're daring, use *vi*. I
 
 NB: The following configuration is good for a development environment, where you don't have very big security considerations, and you probably need multiple sites to coexist. Don't use that configuration in a production environment. Or even a test environment, which should be almost identical to production.
 
+The *Apache* main configuration file is at:
+
+* ``/usr/local/etc/httpd/httpd.conf``
+* There are other configuration files in that folder.
+
 Contrary to [GETGRAV], I believe that using 8080 port is perfectly good for development environment, and I left it just like that.
 
 * Look for ``#ServerName www.example.com:8080``
@@ -72,6 +77,32 @@ Contrary to [GETGRAV], I believe that using 8080 port is perfectly good for deve
   * Change to ``User your_user``
   * Change to ``Group staff``
   * Why? By letting *Apache* run using your own user, it will have access to all resources you can access. This is one thing you don't want to do in a production environment.
+
+Add a basic ``index.html`` file on your new document root folder:
+* Using your favorite text editor, create a new file called: ``/Users/your_user/Sites/index.html``
+* Paste something like this
+
+```
+<html>
+        <head>
+                <title>Users/jmgonet/Sites/index.html</title>
+        </head>
+        <body>
+                <h1>Users/jmgonet/Sites/index.html</h1>
+                <p>Looks like working</p>
+        </body>
+</html>
+```
+
+Now you can restart *Apache* with the following command:
+
+* ``sudo apachectl -k restart``
+
+To verify that everything is all right, use your browser to navigate to:
+
+* http://localhost:8080
+
+And you should see the content of your basic ``index.html`` created just a moment ago.
 
 ## References
 * [BREW] **Homebrew - The Missing Package Manager for macOS (or Linux)**
