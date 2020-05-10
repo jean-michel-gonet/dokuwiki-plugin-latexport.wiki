@@ -168,6 +168,14 @@ LoadModule php5_module /usr/local/opt/php@5.6/lib/httpd/modules/libphp5.so
 </FilesMatch>
 ```
 
+For the new configuration to take effect, you need to stop and start *Apache*:
+```
+sudo apachectl -k stop
+sudo apachectl -k start
+```
+
+If you've got error messages, look in the troubleshooting section.
+
 Finally, add a ``index.php`` page in folder ``/Users/your_user/Sites`` with the following content:
 ```
 <html>
@@ -180,6 +188,8 @@ Finally, add a ``index.php`` page in folder ``/Users/your_user/Sites`` with the 
         </body>
 </html>
 ```
+
+If everything is correct, you can visit now http://localhost:8080 and see a dump of the *PHP* configuration that mention your active PHP version, among a thousand of other details.
 
 # Troubleshooting
 
