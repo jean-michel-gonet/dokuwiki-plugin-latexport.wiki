@@ -14,7 +14,7 @@ To install *brew* I've followed the procedure described in [BREW]:
 
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
-brew -version
+brew --version
 brew update
 brew doctor
 ```
