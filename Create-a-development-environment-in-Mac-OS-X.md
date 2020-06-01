@@ -70,9 +70,10 @@ Contrary to [GETGRAV], I believe that using 8080 port is perfectly good for deve
   * Change to ``ServerName localhost:8080``
   * Why? So *Apache* won't handover all requests to the first ``VirtualHost`` defined (see [SOSN]).
 * Look for ``DocumentRoot "/usr/local/var/www"``
-  * Change to ``DocumentRoot /Users/your_user/Sites``
+  * Change to ``DocumentRoot /Users/your_user/Documents``
   * Why? So *Apache* will look in the folder set in ``DocumentRoot`` for content to serve. Using a folder that is easily located within your user's home folder is convenient, as long as you're the only user in your computer.
-* Also change ``<Directory /Users/your_user/Sites>``
+  * Other suggestions for the root document could be: ``/Users/your_user/Sites`` or ``/Users/your_user/Documents/Sites``.
+* Also change ``<Directory /Users/your_user/Documents>``
   * Why? For the same reason as above.
 * Look for ``AllowOverride``
   * Set it to ``AllowOverride All``
